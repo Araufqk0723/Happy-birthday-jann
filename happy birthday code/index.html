@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Madam Jii!</title>
+    <style>
+        /* CSS for Styling and Animation */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f7f3e8; /* Soft background */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Hide anything outside the viewport */
+        }
+
+        .container {
+            text-align: center;
+            background: #ffffff;
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: #ff69b4; /* Pink */
+            margin-bottom: 0.2em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            /* Initial state for JavaScript animation */
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        p {
+            font-size: 1.8em;
+            color: #333;
+            margin-top: 0;
+            opacity: 0;
+        }
+
+        /* Keyframes for a celebratory text pop-in effect */
+        @keyframes popIn {
+            0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+            80% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        /* Confetti Animation (Simple Dots) */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: transparent; /* Will be set by JS */
+            border-radius: 50%;
+            pointer-events: none; /* Allows clicks to go through */
+            z-index: 5;
+            opacity: 0;
+            /* Animation keyframes for falling and rotating */
+            animation: fall 3s ease-in forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Delay a bit so the text is visible first */
+        .delay-1 { animation-delay: 0.5s; }
+        .delay-2 { animation-delay: 1.0s; }
+        .delay-3 { animation-delay: 1.5s; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="main-title">Happy Birthday</h1>
+        <p id="sub-title"> Assalamualikum Madam Shanza Jii! 🎂 Allah Tala Apko Hamsha Khush Raka Or Ap Meri Hogy Inshallah Ameen !&#9829 Begum Ap Meri Zindagi Ka Best Part Hain Many Many Return Happy Birthday To You Begum jiiii! I LOVEEEEEEEEEEEEEEEEEEEEEEEEE YOUUUUUUUUUUUUUUUUUUUUUUUU MERIIII PIYARII SI SHAZADIIIII ! Oncee Again Happy Birthday To You!</p>
+    </div>
+
+    <script>
+        // JavaScript for managing the text and confetti animations
+
+        // 1. Text Pop-In Animation
+        const title = document.getElementById('main-title');
+        const subtitle = document.getElementById('sub-title');
+
+        // Apply animation properties after a small delay to start the effect
+        setTimeout(() => {
+            title.style.transition = 'opacity 1s ease-out, transform 1s ease-out';
+            title.style.opacity = '1';
+            title.style.transform = 'translateY(0)';
+        }, 100);
+
+        setTimeout(() => {
+            subtitle.style.animation = 'popIn 1s ease-out forwards';
+        }, 800);
+
+
+        // 2. Confetti Effect (JavaScript creates the elements and randomizes them)
+        const confettiCount = 50;
+        const colors = ['#ff7e5f', '#feb47b', '#86a8e7', '#91e5e6', '#ffc0cb', '#f7f3e8'];
+
+        function createConfetti() {
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+
+                // Randomize position, size, color, and animation delay
+                const size = Math.random() * 8 + 4; // 4px to 12px
+                confetti.style.width = size + 'px';
+                confetti.style.height = size + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw'; // Random position across the screen
+                confetti.style.top = Math.random() * -10 + 'vh'; // Start above the screen
+
+                // Randomize animation duration and delay for a natural look
+                confetti.style.animationDuration = Math.random() * 2 + 2 + 's'; // 2s to 4s
+                confetti.style.animationDelay = Math.random() * 2 + 's'; // 0s to 2s delay
+
+                document.body.appendChild(confetti);
+
+                // Clean up the element after its animation is done
+                confetti.addEventListener('animationend', () => {
+                    confetti.remove();
+                });
+            }
+        }
+
+        // Trigger the confetti a little after the text appears
+        setTimeout(createConfetti, 1200);
+
+        // Optional: Make the confetti re-appear every few seconds
+        setInterval(createConfetti, 5000);
+
+    </script>
+</body>
+</html>
